@@ -1,0 +1,389 @@
+<Window x:Class="Slutty.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="slutty"
+        Width="1240"
+        Height="820"
+        MinWidth="1040"
+        MinHeight="700"
+        WindowStartupLocation="CenterScreen"
+        Background="#DDECF5">
+    <Window.Resources>
+        <SolidColorBrush x:Key="TextBrush" Color="#15384B" />
+        <SolidColorBrush x:Key="SubtleTextBrush" Color="#466374" />
+        <SolidColorBrush x:Key="PanelBrush" Color="#EAF5FB" />
+        <SolidColorBrush x:Key="PanelStrongBrush" Color="#D7ECF8" />
+        <SolidColorBrush x:Key="BorderBrush" Color="#7FAFC6" />
+        <Style TargetType="Border">
+            <Setter Property="CornerRadius" Value="26" />
+            <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+        </Style>
+        <Style x:Key="SectionTitleStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+        </Style>
+        <Style x:Key="BodyTextStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="Foreground" Value="{StaticResource SubtleTextBrush}" />
+        </Style>
+        <Style x:Key="GlassButtonStyle" TargetType="Button">
+            <Setter Property="Foreground" Value="#0A4561" />
+            <Setter Property="Background" Value="#9FD9F2" />
+            <Setter Property="BorderBrush" Value="#5AAACA" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="16,10" />
+            <Setter Property="Margin" Value="0,0,12,12" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style x:Key="GlassTextBoxStyle" TargetType="TextBox">
+            <Setter Property="Padding" Value="12,10" />
+            <Setter Property="Background" Value="#F4FAFD" />
+            <Setter Property="BorderBrush" Value="#8DB8CB" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+        </Style>
+        <Style x:Key="GlassComboBoxStyle" TargetType="ComboBox">
+            <Setter Property="Padding" Value="8,6" />
+            <Setter Property="Background" Value="#F4FAFD" />
+            <Setter Property="BorderBrush" Value="#8DB8CB" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+        </Style>
+    </Window.Resources>
+    <Grid>
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#E2F0F8" Offset="0" />
+                <GradientStop Color="#CEE4F0" Offset="0.5" />
+                <GradientStop Color="#BCD7E7" Offset="1" />
+            </LinearGradientBrush>
+        </Grid.Background>
+        <Ellipse Width="420" Height="420" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="-90,-110,0,0" Fill="#55FFFFFF" />
+        <Ellipse Width="360" Height="360" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-60,-70" Fill="#50A7D0E2" />
+
+        <ScrollViewer Margin="22" VerticalScrollBarVisibility="Auto">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <Border Padding="24" Background="#D4E8F3">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1.55*" />
+                            <ColumnDefinition Width="0.95*" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Margin="0,0,20,0">
+                            <TextBlock FontSize="36" FontWeight="Bold" Foreground="#10435B" Text="slutty" />
+                            <TextBlock Margin="0,8,0,0" FontSize="16" Foreground="#335E75" TextWrapping="Wrap"
+                                       Text="A Windows-native desktop tutor with voice, capture, overlay guidance, and worker-backed AI orchestration." />
+                            <TextBlock Margin="0,10,0,0" Style="{StaticResource BodyTextStyle}" Foreground="#4B7084"
+                                       Text="{Binding RuntimeSummary}" />
+                        </StackPanel>
+
+                        <WrapPanel Grid.Column="1" HorizontalAlignment="Right">
+                            <Border Width="170"
+                                    Padding="12,8"
+                                    Margin="0,0,12,0"
+                                    Background="#EFF8FC"
+                                    CornerRadius="18"
+                                    VerticalAlignment="Top">
+                                <StackPanel>
+                                    <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="#5A7D92" Text="STATUS" />
+                                    <TextBlock Margin="0,6,0,0" FontSize="18" FontWeight="Bold" Foreground="#114C68" Text="{Binding StatusBadgeText}" />
+                                </StackPanel>
+                            </Border>
+                            <Border Width="190" Padding="12,8" Background="#EFF8FC" CornerRadius="18" VerticalAlignment="Top">
+                                <StackPanel>
+                                    <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="#5A7D92" Text="NEXT" />
+                                    <TextBlock Margin="0,6,0,0" Style="{StaticResource BodyTextStyle}" Text="{Binding NextStepSummary}" />
+                                </StackPanel>
+                            </Border>
+                        </WrapPanel>
+
+                        <Border Grid.Row="1" Grid.Column="0" Margin="0,18,20,0" Padding="18" Background="#EAF6FC" CornerRadius="22">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource SectionTitleStyle}" Text="Action Console" />
+                                <TextBlock Margin="0,8,0,0" Style="{StaticResource BodyTextStyle}"
+                                           Text="Use this first. Start runtime, turn on overlay if you want desktop feedback, then analyze the active window or use Ctrl + Alt." />
+                                <WrapPanel Margin="0,16,0,0">
+                                    <Button Style="{StaticResource GlassButtonStyle}" Command="{Binding StartRuntimeCommand}" Content="Start Runtime" />
+                                    <Button Style="{StaticResource GlassButtonStyle}" Command="{Binding ToggleOverlayCommand}" Content="Toggle Overlay" />
+                                    <Button Style="{StaticResource GlassButtonStyle}" Command="{Binding AnalyzeForegroundWindowCommand}" Content="Analyze Foreground Window" />
+                                    <Button Style="{StaticResource GlassButtonStyle}" Command="{Binding AnalyzeSelectedRegionCommand}" Content="Analyze Selected Region" />
+                                    <Button Style="{StaticResource GlassButtonStyle}" Command="{Binding SimulateHotkeyPressCommand}" Content="Simulate Push-to-Talk" />
+                                    <Button Style="{StaticResource GlassButtonStyle}" Command="{Binding LocateElementCommand}" Content="Locate Element" />
+                                    <Button Style="{StaticResource GlassButtonStyle}" Command="{Binding OpenSettingsCommand}" Content="Open Settings" />
+                                    <Button Style="{StaticResource GlassButtonStyle}" Command="{Binding CheckWorkerDiagnosticsCommand}" Content="Check Worker Token" />
+                                    <Button Style="{StaticResource GlassButtonStyle}" Command="{Binding CheckForUpdatesCommand}" Content="Check Updates" />
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Row="1" Grid.Column="1" Margin="0,18,0,0" Padding="18" Background="#EAF6FC" CornerRadius="22">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource SectionTitleStyle}" Text="Quick Control" />
+                                <TextBlock Margin="0,8,0,0" Style="{StaticResource BodyTextStyle}"
+                                           Text="Keep worker setup and fast runtime toggles here so the app is usable from the first screen." />
+                                <TextBlock Margin="0,16,0,0" FontSize="12" FontWeight="SemiBold" Foreground="#64879C" Text="WORKER BASE URL" />
+                                <TextBox Margin="0,8,0,0" Style="{StaticResource GlassTextBoxStyle}" Text="{Binding WorkerBaseUrl, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBlock Margin="0,14,0,0" FontSize="12" FontWeight="SemiBold" Foreground="#64879C" Text="MODEL" />
+                                <ComboBox Margin="0,8,0,0"
+                                          Style="{StaticResource GlassComboBoxStyle}"
+                                          SelectedValue="{Binding SelectedModel, UpdateSourceTrigger=PropertyChanged}"
+                                          SelectedValuePath="Tag">
+                                    <ComboBoxItem Content="Claude Sonnet 4.6" Tag="claude-sonnet-4-6" />
+                                    <ComboBoxItem Content="Claude Sonnet 4" Tag="claude-sonnet-4" />
+                                    <ComboBoxItem Content="Claude 3.5 Sonnet" Tag="claude-3-5-sonnet-latest" />
+                                </ComboBox>
+                                <WrapPanel Margin="0,16,0,0">
+                                    <Button Style="{StaticResource GlassButtonStyle}" Command="{Binding ToggleTutorModeCommand}" Content="Toggle Tutor Mode" />
+                                    <Button Style="{StaticResource GlassButtonStyle}" Command="{Binding ToggleAutoAnalyzeOnPushToTalkCommand}" Content="Toggle Auto Analyze" />
+                                    <Button Style="{StaticResource GlassButtonStyle}" Command="{Binding ToggleAutoCopyResponseCommand}" Content="Toggle Auto Copy" />
+                                    <Button Style="{StaticResource GlassButtonStyle}" Command="{Binding GenerateSpeechSampleCommand}" Content="Generate TTS Sample" />
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <Grid Grid.Row="2" Grid.ColumnSpan="2" Margin="0,18,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="0.9*" />
+                                <ColumnDefinition Width="1.45*" />
+                            </Grid.ColumnDefinitions>
+
+                            <WrapPanel Grid.Column="0" Margin="0,0,18,0">
+                                <Border Width="210" Padding="12" Margin="0,0,12,12" Background="#EFF8FC" CornerRadius="18">
+                                    <StackPanel>
+                                        <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="#5A7D92" Text="SNAPSHOT" />
+                                        <TextBlock Margin="0,6,0,0" Style="{StaticResource BodyTextStyle}" Text="{Binding RuntimeReadinessSummary}" />
+                                    </StackPanel>
+                                </Border>
+                                <Border Width="210" Padding="12" Margin="0,0,12,12" Background="#EFF8FC" CornerRadius="18">
+                                    <StackPanel>
+                                        <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="#5A7D92" Text="LATEST ACTION" />
+                                        <TextBlock Margin="0,6,0,0" Style="{StaticResource BodyTextStyle}" Text="{Binding LastActionSummary}" />
+                                    </StackPanel>
+                                </Border>
+                                <Border Width="210" Padding="12" Margin="0,0,12,12" Background="#EFF8FC" CornerRadius="18">
+                                    <StackPanel>
+                                        <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="#5A7D92" Text="VOICE" />
+                                        <TextBlock Margin="0,6,0,0" FontSize="18" FontWeight="Bold" Foreground="#114C68" Text="{Binding CurrentVoiceState}" />
+                                    </StackPanel>
+                                </Border>
+                                <Border Width="210" Padding="12" Margin="0,0,12,12" Background="#EFF8FC" CornerRadius="18">
+                                    <StackPanel>
+                                        <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="#5A7D92" Text="TUTOR" />
+                                        <TextBlock Margin="0,6,0,0" FontSize="18" FontWeight="Bold" Foreground="#114C68" Text="{Binding TutorModeState}" />
+                                    </StackPanel>
+                                </Border>
+                            </WrapPanel>
+
+                            <Border Grid.Column="1" Padding="18" Background="#EAF6FC" CornerRadius="22">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="1.2*" />
+                                        <ColumnDefinition Width="0.85*" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Margin="0,0,16,0">
+                                        <TextBlock Style="{StaticResource SectionTitleStyle}" Text="Now Happening" />
+                                        <TextBlock Margin="0,8,0,0" Style="{StaticResource BodyTextStyle}"
+                                                   Text="This is the current operational state: stream, final response, and what the assistant is pointing at." />
+                                        <TextBlock Margin="0,14,0,0" FontSize="12" FontWeight="SemiBold" Foreground="#64879C" Text="STREAMING RESPONSE" />
+                                        <TextBox Margin="0,8,0,0" Style="{StaticResource GlassTextBoxStyle}" IsReadOnly="True" IsReadOnlyCaretVisible="False"
+                                                 TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" MinHeight="86"
+                                                 Text="{Binding StreamingResponseSummary, Mode=OneWay}" />
+                                        <TextBlock Margin="0,14,0,0" FontSize="12" FontWeight="SemiBold" Foreground="#64879C" Text="FINAL RESPONSE" />
+                                        <TextBox Margin="0,8,0,0" Style="{StaticResource GlassTextBoxStyle}" IsReadOnly="True" IsReadOnlyCaretVisible="False"
+                                                 TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" MinHeight="96"
+                                                 Text="{Binding LastAnalysisSummary, Mode=OneWay}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1">
+                                        <TextBlock Style="{StaticResource SectionTitleStyle}" Text="Live Inputs" />
+                                        <TextBlock Margin="0,12,0,0" FontSize="12" FontWeight="SemiBold" Foreground="#64879C" Text="TRANSCRIPT" />
+                                        <TextBlock Margin="0,8,0,0" Style="{StaticResource BodyTextStyle}" Text="{Binding LastTranscriptSummary}" />
+                                        <TextBlock Margin="0,14,0,0" FontSize="12" FontWeight="SemiBold" Foreground="#64879C" Text="POINT HINT" />
+                                        <TextBlock Margin="0,8,0,0" Style="{StaticResource BodyTextStyle}" Text="{Binding LastPointHintSummary}" />
+                                        <TextBlock Margin="0,14,0,0" FontSize="12" FontWeight="SemiBold" Foreground="#64879C" Text="LIVE PUSH-TO-TALK" />
+                                        <TextBlock Margin="0,8,0,0" Style="{StaticResource BodyTextStyle}" Text="{Binding CurrentInputDraft}" />
+                                        <ProgressBar Margin="0,12,0,0" Height="14" Minimum="0" Maximum="100" Value="{Binding LiveAudioLevelPercent, Mode=OneWay}" />
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </Grid>
+                </Border>
+
+                <Grid Grid.Row="1" Margin="0,18,0,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1.45*" />
+                        <ColumnDefinition Width="0.95*" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Margin="0,0,18,0">
+                        <Border Padding="24" Background="{StaticResource PanelBrush}">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource SectionTitleStyle}" Text="Quick Start" />
+                                <UniformGrid Margin="0,18,0,0" Columns="3">
+                                    <Border Margin="0,0,14,0" Padding="16" Background="#F2F8FC">
+                                        <StackPanel>
+                                            <TextBlock FontSize="12" FontWeight="SemiBold" Foreground="#63859A" Text="VOICE" />
+                                            <TextBlock Margin="0,10,0,0" FontSize="24" FontWeight="Bold" Foreground="{StaticResource TextBrush}" Text="{Binding CurrentVoiceState}" />
+                                        </StackPanel>
+                                    </Border>
+                                    <Border Margin="0,0,14,0" Padding="16" Background="#F2F8FC">
+                                        <StackPanel>
+                                            <TextBlock FontSize="12" FontWeight="SemiBold" Foreground="#63859A" Text="TUTOR" />
+                                            <TextBlock Margin="0,10,0,0" FontSize="24" FontWeight="Bold" Foreground="{StaticResource TextBrush}" Text="{Binding TutorModeState}" />
+                                        </StackPanel>
+                                    </Border>
+                                    <Border Padding="16" Background="#F2F8FC">
+                                        <StackPanel>
+                                            <TextBlock FontSize="12" FontWeight="SemiBold" Foreground="#63859A" Text="CONVERSATION" />
+                                            <TextBlock Margin="0,10,0,0" FontSize="20" FontWeight="Bold" Foreground="{StaticResource TextBrush}" Text="{Binding ConversationSummary}" />
+                                        </StackPanel>
+                                    </Border>
+                                </UniformGrid>
+                                <UniformGrid Margin="0,18,0,0" Columns="2">
+                                    <Border Margin="0,0,14,0" Padding="18" Background="#F2F8FC">
+                                        <StackPanel>
+                                            <TextBlock Style="{StaticResource SectionTitleStyle}" Text="How To Use This Build" />
+                                            <TextBlock Margin="0,12,0,0" Style="{StaticResource BodyTextStyle}" Text="{Binding GettingStartedSummary}" />
+                                        </StackPanel>
+                                    </Border>
+                                    <Border Padding="18" Background="#F2F8FC">
+                                        <StackPanel>
+                                            <TextBlock Style="{StaticResource SectionTitleStyle}" Text="Last Action" />
+                                            <TextBlock Margin="0,12,0,0" Style="{StaticResource BodyTextStyle}" Text="{Binding LastActionSummary}" />
+                                            <TextBlock Margin="0,18,0,0" Style="{StaticResource SectionTitleStyle}" Text="Hotkey" />
+                                            <TextBlock Margin="0,10,0,0" Style="{StaticResource BodyTextStyle}" Text="{Binding HotkeySummary}" />
+                                        </StackPanel>
+                                    </Border>
+                                </UniformGrid>
+                                <UniformGrid Margin="0,18,0,0" Columns="2">
+                                    <Border Margin="0,0,14,0" Padding="18" Background="#F2F8FC">
+                                        <StackPanel>
+                                            <TextBlock Style="{StaticResource SectionTitleStyle}" Text="Onboarding And Readiness" />
+                                            <TextBlock Margin="0,12,0,0" Style="{StaticResource BodyTextStyle}" Text="{Binding OnboardingSummary}" />
+                                            <TextBlock Margin="0,12,0,0" Style="{StaticResource BodyTextStyle}" Text="{Binding ReadinessSummary}" />
+                                        </StackPanel>
+                                    </Border>
+                                    <Border Padding="18" Background="#F2F8FC">
+                                        <StackPanel>
+                                            <TextBlock Style="{StaticResource SectionTitleStyle}" Text="Live Push-To-Talk" />
+                                            <TextBlock Margin="0,12,0,0" Style="{StaticResource BodyTextStyle}" Text="{Binding CurrentInputDraft}" />
+                                            <ProgressBar Margin="0,14,0,0" Height="14" Minimum="0" Maximum="100" Value="{Binding LiveAudioLevelPercent, Mode=OneWay}" />
+                                            <TextBlock Margin="0,10,0,0" Style="{StaticResource BodyTextStyle}" Text="{Binding LastTranscriptSummary}" />
+                                        </StackPanel>
+                                    </Border>
+                                </UniformGrid>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Margin="0,18,0,0" Padding="24" Background="{StaticResource PanelBrush}">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource SectionTitleStyle}" Text="Capture And Notes" />
+                                <TextBlock Margin="0,14,0,0" FontSize="12" FontWeight="SemiBold" Foreground="#64879C" Text="LAST FOREGROUND CAPTURE" />
+                                <TextBlock Margin="0,8,0,0" Style="{StaticResource BodyTextStyle}" Text="{Binding LastCaptureSummary}" />
+                                <TextBlock Margin="0,22,0,0" FontSize="12" FontWeight="SemiBold" Foreground="#64879C" Text="PORTING NOTES" />
+                                <TextBox Margin="0,10,0,0" Style="{StaticResource GlassTextBoxStyle}" IsReadOnly="True" IsReadOnlyCaretVisible="False"
+                                         TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" MinHeight="180"
+                                         Text="{Binding PortingNotes, Mode=OneWay}" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Margin="0,18,0,0" Padding="24" Background="{StaticResource PanelBrush}">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource SectionTitleStyle}" Text="Session Timeline" />
+                                <ItemsControl Margin="0,16,0,0" ItemsSource="{Binding SessionEvents}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Margin="0,0,0,12" Padding="14" Background="#F2F8FC" CornerRadius="18">
+                                                <StackPanel>
+                                                    <TextBlock FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" Text="{Binding Timestamp, StringFormat='{}{0:HH:mm:ss}'}" />
+                                                    <TextBlock Margin="0,6,0,0" Style="{StaticResource BodyTextStyle}" Text="{Binding Message}" />
+                                                </StackPanel>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1">
+                        <Border Padding="24" Background="{StaticResource PanelBrush}">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource SectionTitleStyle}" Text="Worker Configuration" />
+                                <TextBlock Margin="0,10,0,0" Style="{StaticResource BodyTextStyle}" Text="Detailed worker setup and element targeting live here after the top-panel quick controls." />
+                                <TextBlock Margin="0,18,0,0" FontSize="12" FontWeight="SemiBold" Foreground="#64879C" Text="ANALYSIS PROMPT" />
+                                <TextBox Margin="0,10,0,0" Style="{StaticResource GlassTextBoxStyle}" TextWrapping="Wrap" AcceptsReturn="True" MinHeight="110"
+                                         Text="{Binding AnalysisPrompt, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBlock Margin="0,18,0,0" FontSize="12" FontWeight="SemiBold" Foreground="#64879C" Text="ELEMENT QUERY" />
+                                <TextBox Margin="0,10,0,0" Style="{StaticResource GlassTextBoxStyle}" Text="{Binding ElementQuery, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBlock Margin="0,10,0,0" Style="{StaticResource BodyTextStyle}" Text="{Binding SelectedModelSummary}" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Margin="0,18,0,0" Padding="24" Background="{StaticResource PanelStrongBrush}">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource SectionTitleStyle}" Text="AI Response" />
+                                <TextBlock Margin="0,18,0,0" FontSize="12" FontWeight="SemiBold" Foreground="#64879C" Text="WORKER DIAGNOSTICS" />
+                                <TextBlock Margin="0,8,0,0" Style="{StaticResource BodyTextStyle}" Text="{Binding LastWorkerDiagnosticsSummary}" />
+                                <TextBlock Margin="0,18,0,0" FontSize="12" FontWeight="SemiBold" Foreground="#64879C" Text="RECORDING" />
+                                <TextBlock Margin="0,8,0,0" Style="{StaticResource BodyTextStyle}" Text="{Binding LastRecordingSummary}" />
+                                <TextBlock Margin="0,18,0,0" FontSize="12" FontWeight="SemiBold" Foreground="#64879C" Text="TTS OUTPUT" />
+                                <TextBlock Margin="0,8,0,0" Style="{StaticResource BodyTextStyle}" Text="{Binding LastTtsSummary}" />
+                                <TextBlock Margin="0,18,0,0" FontSize="12" FontWeight="SemiBold" Foreground="#64879C" Text="AUTO ANALYZE" />
+                                <TextBlock Margin="0,8,0,0" Style="{StaticResource BodyTextStyle}" Text="{Binding AutoAnalyzeState}" />
+                                <TextBlock Margin="0,18,0,0" FontSize="12" FontWeight="SemiBold" Foreground="#64879C" Text="AUTO COPY" />
+                                <TextBlock Margin="0,8,0,0" Style="{StaticResource BodyTextStyle}" Text="{Binding AutoCopyResponseState}" />
+                                <TextBlock Margin="0,18,0,0" FontSize="12" FontWeight="SemiBold" Foreground="#64879C" Text="UPDATES" />
+                                <TextBlock Margin="0,8,0,0" Style="{StaticResource BodyTextStyle}" Text="{Binding LastUpdateSummary}" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Margin="0,18,0,0" Padding="24" Background="{StaticResource PanelBrush}">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource SectionTitleStyle}" Text="Roadmap Snapshot" />
+                                <ItemsControl Margin="0,16,0,0" ItemsSource="{Binding PlannedWorkItems}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Margin="0,0,0,12" Padding="14" Background="#F2F8FC" CornerRadius="18">
+                                                <StackPanel>
+                                                    <TextBlock FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" Text="{Binding Title}" />
+                                                    <TextBlock Margin="0,6,0,0" Style="{StaticResource BodyTextStyle}" Text="{Binding Description}" />
+                                                </StackPanel>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                                <TextBlock Margin="0,12,0,0" Style="{StaticResource SectionTitleStyle}" Text="Current Assumptions" />
+                                <TextBlock Margin="0,10,0,0" Style="{StaticResource BodyTextStyle}" Text="{Binding AssumptionsSummary}" />
+                                <TextBlock Margin="0,18,0,0" FontSize="12" FontWeight="SemiBold" Foreground="#64879C" Text="OVERLAY" />
+                                <TextBlock Margin="0,8,0,0" Style="{StaticResource BodyTextStyle}" Text="{Binding OverlayState}" />
+                                <TextBlock Margin="0,18,0,0" FontSize="12" FontWeight="SemiBold" Foreground="#64879C" Text="PLAYBACK" />
+                                <TextBlock Margin="0,8,0,0" Style="{StaticResource BodyTextStyle}" Text="{Binding PlaybackSummary}" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
+</Window>

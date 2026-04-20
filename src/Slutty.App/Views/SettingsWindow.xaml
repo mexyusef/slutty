@@ -1,0 +1,93 @@
+<Window x:Class="Slutty.App.Views.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="slutty settings"
+        Width="720"
+        Height="620"
+        WindowStartupLocation="CenterOwner"
+        Background="#E7F3F9">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel>
+            <TextBlock FontSize="28" FontWeight="Bold" Foreground="#14384B" Text="Settings" />
+            <TextBlock Margin="0,8,0,0" Foreground="#486575" Text="Move configuration out of the main dashboard and keep operational controls separate." />
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" Margin="0,18,0,18">
+            <StackPanel>
+                <Border Padding="18" Margin="0,0,0,14" Background="#F4FAFD" BorderBrush="#8DB8CB" BorderThickness="1" CornerRadius="20">
+                    <StackPanel>
+                        <TextBlock FontSize="14" FontWeight="SemiBold" Foreground="#14384B" Text="Onboarding And Readiness" />
+                        <TextBlock Margin="0,10,0,0" Foreground="#486575" Text="{Binding OnboardingSummary}" TextWrapping="Wrap" />
+                        <TextBlock Margin="0,12,0,0" Foreground="#486575" Text="{Binding ReadinessSummary}" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+
+                <Border Padding="18" Margin="0,0,0,14" Background="#F4FAFD" BorderBrush="#8DB8CB" BorderThickness="1" CornerRadius="20">
+                    <StackPanel>
+                        <TextBlock FontSize="14" FontWeight="SemiBold" Foreground="#14384B" Text="Worker And Model" />
+                        <TextBlock Margin="0,12,0,0" Foreground="#6A8797" Text="Worker Base Url" />
+                        <TextBox Margin="0,8,0,0" Padding="10,8" Text="{Binding WorkerBaseUrl, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock Margin="0,12,0,0" Foreground="#6A8797" Text="Analysis Prompt" />
+                        <TextBox Margin="0,8,0,0" Padding="10,8" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="96"
+                                 Text="{Binding AnalysisPrompt, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock Margin="0,12,0,0" Foreground="#6A8797" Text="Model" />
+                        <ComboBox Margin="0,8,0,0"
+                                  SelectedValue="{Binding SelectedModel, UpdateSourceTrigger=PropertyChanged}"
+                                  SelectedValuePath="Tag">
+                            <ComboBoxItem Content="Claude Sonnet 4.6" Tag="claude-sonnet-4-6" />
+                            <ComboBoxItem Content="Claude Sonnet 4" Tag="claude-sonnet-4" />
+                            <ComboBoxItem Content="Claude 3.5 Sonnet" Tag="claude-3-5-sonnet-latest" />
+                        </ComboBox>
+                        <TextBlock Margin="0,12,0,0" Foreground="#6A8797" Text="Transcription Mode" />
+                        <ComboBox Margin="0,8,0,0"
+                                  SelectedValue="{Binding TranscriptionMode, UpdateSourceTrigger=PropertyChanged}"
+                                  SelectedValuePath="Tag">
+                            <ComboBoxItem Content="Auto" Tag="Auto" />
+                            <ComboBoxItem Content="AssemblyAI only" Tag="AssemblyAI" />
+                            <ComboBoxItem Content="Windows Speech only" Tag="WindowsSpeech" />
+                        </ComboBox>
+                        <TextBlock Margin="0,12,0,0" Foreground="#6A8797" Text="Speech Culture" />
+                        <ComboBox Margin="0,8,0,0"
+                                  SelectedValue="{Binding SpeechCulture, UpdateSourceTrigger=PropertyChanged}"
+                                  SelectedValuePath="Tag">
+                            <ComboBoxItem Content="English (US)" Tag="en-US" />
+                            <ComboBoxItem Content="English (UK)" Tag="en-GB" />
+                            <ComboBoxItem Content="Indonesian" Tag="id-ID" />
+                        </ComboBox>
+                    </StackPanel>
+                </Border>
+
+                <Border Padding="18" Margin="0,0,0,14" Background="#F4FAFD" BorderBrush="#8DB8CB" BorderThickness="1" CornerRadius="20">
+                    <StackPanel>
+                        <TextBlock FontSize="14" FontWeight="SemiBold" Foreground="#14384B" Text="Input And Guidance" />
+                        <TextBlock Margin="0,12,0,0" Foreground="#6A8797" Text="Element Query" />
+                        <TextBox Margin="0,8,0,0" Padding="10,8" Text="{Binding ElementQuery, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock Margin="0,12,0,0" Foreground="#6A8797" Text="Current Input Draft" />
+                        <TextBlock Margin="0,8,0,0" Foreground="#486575" Text="{Binding CurrentInputDraft}" TextWrapping="Wrap" />
+                        <TextBlock Margin="0,12,0,0" Foreground="#6A8797" Text="Mic Level" />
+                        <ProgressBar Margin="0,8,0,0" Height="12" Minimum="0" Maximum="100" Value="{Binding LiveAudioLevelPercent, Mode=OneWay}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Padding="18" Background="#F4FAFD" BorderBrush="#8DB8CB" BorderThickness="1" CornerRadius="20">
+                    <StackPanel>
+                        <TextBlock FontSize="14" FontWeight="SemiBold" Foreground="#14384B" Text="Feature State" />
+                        <TextBlock Margin="0,10,0,0" Foreground="#486575" Text="{Binding AutoAnalyzeState}" />
+                        <TextBlock Margin="0,8,0,0" Foreground="#486575" Text="{Binding AutoCopyResponseState}" />
+                        <TextBlock Margin="0,8,0,0" Foreground="#486575" Text="{Binding LastUpdateSummary}" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Width="120" Padding="12,8" Click="OnCloseClicked">Close</Button>
+        </StackPanel>
+    </Grid>
+</Window>
